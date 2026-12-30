@@ -1,0 +1,48 @@
+# RetainIQ — Interactive Customer Churn Dashboard
+
+A responsive browser-based analytics dashboard inspired by modern business intelligence project sites. It uses your supplied `Churn_Modelling.csv` dataset (10,000 records).
+
+## Features
+- KPI cards: customer count, churn rate, retained count, average age
+- Interactive filters: geography, gender, churn status
+- Dynamic charts: churn distribution, churn by geography, churn by age band
+- Insight cards that recalculate with filters
+- Searchable, paginated customer directory
+- Export the currently filtered customer records to CSV
+- Interactive risk explorer with adjustable inputs
+- Responsive sidebar and mobile layout
+
+## Important dataset note
+The uploaded dataset is a bank customer churn dataset. It contains demographics and account fields and uses `Exited` as the target. It does not contain subscription billing events, product usage telemetry, support tickets, or NPS. This dashboard analyzes only the fields that are actually present. Surname and row number are omitted from the dashboard JSON; customer IDs are retained for record lookup.
+
+## Run in VS Code
+1. Extract the ZIP file.
+2. In VS Code, choose **File → Open Folder** and open this project folder (the folder containing `index.html`).
+3. Install the **Live Server** extension by Ritwick Dey (one time).
+4. Right-click `index.html` and choose **Open with Live Server**.
+5. The dashboard opens in your browser.
+
+Do not double-click `index.html` to open it as a `file://` page. The browser may block loading the JSON dataset. Use Live Server so `fetch("data/customers.json")` works.
+
+## Online library
+The page loads Chart.js from jsDelivr CDN and fonts from Google Fonts. Internet access is needed for those external assets. The data itself is local.
+
+## Risk explorer disclaimer
+The risk explorer is a transparent, illustrative rule-based score for interaction and learning. It is **not** a trained machine-learning prediction, calibrated probability, or financial recommendation. The separate Python ML project can be used for model training and evaluation.
+
+## Folder structure
+```text
+Customer_Churn_Interactive_Dashboard/
+├── index.html
+├── PROJECT-BRIEF.md
+├── README.md
+├── Website link/
+│   └── OPEN-WEBSITE.txt
+├── css/
+│   └── style.css
+├── js/
+│   └── app.js
+└── data/
+    ├── Churn_Modelling.csv
+    └── customers.json
+```
