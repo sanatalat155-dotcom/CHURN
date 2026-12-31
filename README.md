@@ -17,12 +17,12 @@ The uploaded dataset is a bank customer churn dataset. It contains demographics 
 
 ## Run in VS Code
 1. Extract the ZIP file.
-2. In VS Code, choose **File → Open Folder** and open this project folder (the folder containing `index.html`).
+2. In VS Code, choose **File → Open Folder** and open this project folder (the folder containing `web/index.html`).
 3. Install the **Live Server** extension by Ritwick Dey (one time).
-4. Right-click `index.html` and choose **Open with Live Server**.
+4. Right-click `web/index.html` and choose **Open with Live Server**.
 5. The dashboard opens in your browser.
 
-Do not double-click `index.html` to open it as a `file://` page. The browser may block loading the JSON dataset. Use Live Server so `fetch("customers.json")` works.
+Do not double-click `web/index.html` to open it as a `file://` page. The browser may block loading the JSON dataset. Use Live Server so `fetch("customers.json")` works.
 
 ## Online library
 The page loads Chart.js from jsDelivr CDN and fonts from Google Fonts. Internet access is needed for those external assets. The data itself is local.
@@ -32,15 +32,30 @@ The risk explorer is a transparent, illustrative rule-based score for interactio
 
 ## Folder structure
 CHURN/
-├── index.html
-├── style.css
-├── app.js
-├── customers.json
-├── Churn_Modelling.csv
+├── .github/workflows/ci.yml
+├── .gitignore
 ├── PROJECT-BRIEF.md
 ├── README.md
-└── results/
-    └── summary.json
+├── customers.json
+├── requirements.txt
+├── data/
+│   └── raw/
+│       └── Churn_Modelling.csv
+├── results/
+│   ├── summary.json
+│   ├── metrics.json
+│   └── scored_test_sample.json
+├── src/
+│   ├── __init__.py
+│   ├── etl.py
+│   └── train.py
+├── tests/
+│   ├── __init__.py
+│   └── test_etl.py
+└── web/
+    ├── index.html
+    ├── app.js
+    └── style.css
 
 ## Dataset Summary (`Churn_Modelling.csv`)
 - **Records:** 10,000 bank customers (`Exited` target)
