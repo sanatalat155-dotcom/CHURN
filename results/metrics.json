@@ -1,0 +1,37 @@
+{
+  "dataset": "data/raw/Churn_Modelling.csv",
+  "split": {
+    "test_size": 0.2,
+    "stratified": true,
+    "random_state": 42
+  },
+  "excluded_columns": [
+    "CustomerId",
+    "Exited",
+    "RowNumber",
+    "Surname"
+  ],
+  "models": {
+    "logistic_regression": {
+      "roc_auc": 0.7772,
+      "pr_auc": 0.4664,
+      "brier_score": 0.1942,
+      "best_threshold": 0.58,
+      "f1_at_best_threshold": 0.5137,
+      "precision_at_best_threshold": 0.4508,
+      "recall_at_best_threshold": 0.5971,
+      "recall_at_top_decile": 0.2531
+    },
+    "decision_tree": {
+      "roc_auc": 0.8452,
+      "pr_auc": 0.6663,
+      "brier_score": 0.1071,
+      "best_threshold": 0.33,
+      "f1_at_best_threshold": 0.6048,
+      "precision_at_best_threshold": 0.5934,
+      "recall_at_best_threshold": 0.6167,
+      "recall_at_top_decile": 0.3907
+    }
+  },
+  "selected_model": "decision_tree"
+}

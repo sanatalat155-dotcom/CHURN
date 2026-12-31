@@ -48,3 +48,10 @@ CHURN/
 - **Note:** This repo contains the interactive dashboard and rule-based risk explorer; no ML model weights or ROC/SHAP plots are stored here.
 
 - **Summary artifact:** [`results/summary.json`](results/summary.json)
+
+## ML Pipeline & Benchmarks
+- **Reproduce locally:**
+  ```powershell
+  python -m src.etl
+  python -m src.train
+  pytest -q

@@ -1,0 +1,59 @@
+{
+  "selected_model": "decision_tree",
+  "test_decile_lift": [
+    {
+      "risk_decile": 9,
+      "customers": 185,
+      "actual_churn_rate": 0.8108,
+      "avg_pred_prob": 0.8436
+    },
+    {
+      "risk_decile": 8,
+      "customers": 187,
+      "actual_churn_rate": 0.4064,
+      "avg_pred_prob": 0.439
+    },
+    {
+      "risk_decile": 7,
+      "customers": 137,
+      "actual_churn_rate": 0.3358,
+      "avg_pred_prob": 0.3129
+    },
+    {
+      "risk_decile": 6,
+      "customers": 272,
+      "actual_churn_rate": 0.2132,
+      "avg_pred_prob": 0.2005
+    },
+    {
+      "risk_decile": 5,
+      "customers": 102,
+      "actual_churn_rate": 0.1569,
+      "avg_pred_prob": 0.1116
+    },
+    {
+      "risk_decile": 4,
+      "customers": 509,
+      "actual_churn_rate": 0.0786,
+      "avg_pred_prob": 0.0837
+    },
+    {
+      "risk_decile": 3,
+      "customers": 123,
+      "actual_churn_rate": 0.065,
+      "avg_pred_prob": 0.04
+    },
+    {
+      "risk_decile": 2,
+      "customers": 264,
+      "actual_churn_rate": 0.0303,
+      "avg_pred_prob": 0.0318
+    },
+    {
+      "risk_decile": 1,
+      "customers": 221,
+      "actual_churn_rate": 0.0226,
+      "avg_pred_prob": 0.0083
+    }
+  ]
+}

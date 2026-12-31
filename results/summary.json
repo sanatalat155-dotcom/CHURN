@@ -1,10 +1,15 @@
 {
-  "dataset": "Churn_Modelling.csv",
+  "source_file": "data/raw/Churn_Modelling.csv",
+  "source_sha256": "3996cd1fa372e0db0cd9c0ebac35bbd4e8e3c65fb942bb010c826e7b1eeef0a0",
+  "dropped_columns": [
+    "RowNumber",
+    "Surname"
+  ],
   "records": 10000,
-  "target": "Exited",
-  "baseline_churn_rate": 0.2037,
-  "exited_count": 2037,
-  "retained_count": 7963,
-  "model_type": "rule_based_explorer",
-  "ml_artifacts_included": false
+  "exited": 2037,
+  "retained": 7963,
+  "churn_rate": 0.2037,
+  "avg_age": 38.92,
+  "total_balance": 764858892.88,
+  "churned_balance_at_risk": 185588094.63
 }
