@@ -70,3 +70,9 @@ CHURN/
   python -m src.etl
   python -m src.train
   pytest -q
+  ```
+  - **Model evaluation (`decision_tree` selected over `logistic_regression`):**
+  - **ROC-AUC:** `0.8452` vs `0.7772`
+  - **PR-AUC:** `0.6663` vs `0.4664`
+  - **Brier score:** `0.1071` vs `0.1942`
+- **Windows App Control note:** On Windows hosts where Application Control blocks `scikit-learn`'s `_gradient_boosting` DLL, `src/train.py` stubs `_gradient_boosting` so training and evaluation still run cleanly.
