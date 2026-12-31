@@ -31,6 +31,7 @@ The page loads Chart.js from jsDelivr CDN and fonts from Google Fonts. Internet 
 The risk explorer is a transparent, illustrative rule-based score for interaction and learning. It is **not** a trained machine-learning prediction, calibrated probability, or financial recommendation. The separate Python ML project can be used for model training and evaluation.
 
 ## Folder structure
+```text
 CHURN/
 ├── .github/workflows/ci.yml
 ├── .gitignore
@@ -56,7 +57,7 @@ CHURN/
     ├── index.html
     ├── app.js
     └── style.css
-
+```
 ## Dataset Summary (`Churn_Modelling.csv`)
 - **Records:** 10,000 bank customers (`Exited` target)
 - **Baseline churn rate:** 20.4% (2,037 exited / 7,963 retained)
