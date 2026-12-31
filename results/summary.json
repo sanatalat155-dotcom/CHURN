@@ -1,0 +1,10 @@
+{
+  "dataset": "Churn_Modelling.csv",
+  "records": 10000,
+  "target": "Exited",
+  "baseline_churn_rate": 0.2037,
+  "exited_count": 2037,
+  "retained_count": 7963,
+  "model_type": "rule_based_explorer",
+  "ml_artifacts_included": false
+}
