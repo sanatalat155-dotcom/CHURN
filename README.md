@@ -22,7 +22,7 @@ The uploaded dataset is a bank customer churn dataset. It contains demographics 
 4. Right-click `index.html` and choose **Open with Live Server**.
 5. The dashboard opens in your browser.
 
-Do not double-click `index.html` to open it as a `file://` page. The browser may block loading the JSON dataset. Use Live Server so `fetch("data/customers.json")` works.
+Do not double-click `index.html` to open it as a `file://` page. The browser may block loading the JSON dataset. Use Live Server so `fetch("customers.json")` works.
 
 ## Online library
 The page loads Chart.js from jsDelivr CDN and fonts from Google Fonts. Internet access is needed for those external assets. The data itself is local.
@@ -31,18 +31,11 @@ The page loads Chart.js from jsDelivr CDN and fonts from Google Fonts. Internet 
 The risk explorer is a transparent, illustrative rule-based score for interaction and learning. It is **not** a trained machine-learning prediction, calibrated probability, or financial recommendation. The separate Python ML project can be used for model training and evaluation.
 
 ## Folder structure
-```text
-Customer_Churn_Interactive_Dashboard/
+CHURN/
 ├── index.html
+├── style.css
+├── app.js
+├── customers.json
+├── Churn_Modelling.csv
 ├── PROJECT-BRIEF.md
-├── README.md
-├── Website link/
-│   └── OPEN-WEBSITE.txt
-├── css/
-│   └── style.css
-├── js/
-│   └── app.js
-└── data/
-    ├── Churn_Modelling.csv
-    └── customers.json
-```
+└── README.md
