@@ -8,8 +8,8 @@ const chartText = "#8993a5", gridColor = "#eef0f5";
 
 async function init(){
   try{
-    const response = await fetch("data/customers.json");
-    if(!response.ok) throw new Error("Could not load data/customers.json");
+    const response = await fetch("customers.json");
+    if(!response.ok) throw new Error("Could not load customers.json");
     allCustomers = await response.json();
     const geos = [...new Set(allCustomers.map(c=>c.geography))].sort();
     geos.forEach(g=> $("geoFilter").add(new Option(g,g)));
