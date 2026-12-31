@@ -38,7 +38,9 @@ CHURN/
 ├── customers.json
 ├── Churn_Modelling.csv
 ├── PROJECT-BRIEF.md
-└── README.md
+├── README.md
+└── results/
+    └── summary.json
 
 ## Dataset Summary (`Churn_Modelling.csv`)
 - **Records:** 10,000 bank customers (`Exited` target)
