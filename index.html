@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive customer churn analytics dashboard using the Churn Modelling dataset." />
+  <title>RetainIQ | Customer Churn Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">R</span><span>retain<span class="brand-light">IQ</span><small> CUSTOMER INTELLIGENCE</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
+      <a class="nav-link" href="#segments"><span>◫</span> Customer segments</a>
+      <a class="nav-link" href="#customers"><span>♙</span> Customers</a>
+      <a class="nav-link" href="#risk-lab"><span>⌁</span> Risk explorer</a>
+      <div class="sidebar-bottom">
+        <div class="side-label">DATA SOURCE</div>
+        <div class="source-card"><span class="source-dot"></span><div><b>Churn Modelling</b><small>10,000 customer records</small></div></div>
+        <div class="sidebar-note">Interactive analytics demo<br>Dataset: Bank Customer Churn</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb">Analytics <span>/</span> <b>Customer churn</b></div>
+        <div class="top-actions"><span class="live-dot"></span><span class="updated-label">Dataset loaded</span><button class="export-btn" id="exportBtn">↓ Export view</button></div>
+      </header>
+
+      <section class="page-heading" id="overview">
+        <div><div class="eyebrow">CUSTOMER RETENTION ANALYTICS</div><h1>Churn overview</h1><p>Understand customer attrition, explore segments, and uncover retention opportunities.</p></div>
+        <div class="heading-date"><span class="calendar-icon">▦</span><span><small>DATASET SNAPSHOT</small><b>Historical customer data</b></span></div>
+      </section>
+
+      <section class="filter-bar">
+        <div class="filter-title"><span>☷</span> FILTERS</div>
+        <label>Geography<select id="geoFilter"><option value="all">All regions</option></select></label>
+        <label>Gender<select id="genderFilter"><option value="all">All genders</option><option>Female</option><option>Male</option></select></label>
+        <label>Customer status<select id="statusFilter"><option value="all">All customers</option><option value="1">Churned</option><option value="0">Retained</option></select></label>
+        <button class="reset-btn" id="resetBtn">↺ Reset</button>
+      </section>
+
+      <section class="kpi-grid">
+        <article class="kpi-card"><div class="kpi-top"><span>Total customers</span><span class="kpi-icon purple">♙</span></div><div class="kpi-value" id="totalCustomers">—</div><div class="kpi-foot"><span class="neutral-pill">Filtered view</span><span>customers</span></div></article>
+        <article class="kpi-card"><div class="kpi-top"><span>Churn rate</span><span class="kpi-icon coral">↗</span></div><div class="kpi-value" id="churnRate">—</div><div class="kpi-foot"><span class="trend-pill" id="churnCount">—</span><span>customers exited</span></div></article>
+        <article class="kpi-card"><div class="kpi-top"><span>Retained customers</span><span class="kpi-icon green">✓</span></div><div class="kpi-value" id="retainedCount">—</div><div class="kpi-foot"><span class="neutral-pill">Still active</span><span>customers</span></div></article>
+        <article class="kpi-card"><div class="kpi-top"><span>Average age</span><span class="kpi-icon amber">◷</span></div><div class="kpi-value" id="averageAge">—</div><div class="kpi-foot"><span class="neutral-pill">Customer profile</span><span>years</span></div></article>
+      </section>
+
+      <section class="chart-grid" id="segments">
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><h2>Churn distribution</h2><p>Share of customers who exited vs. stayed</p></div><span class="panel-menu">•••</span></div>
+          <div class="donut-wrap"><div class="donut-canvas"><canvas id="churnChart"></canvas><div class="donut-center"><b id="donutRate">—</b><small>CHURN RATE</small></div></div><div class="legend" id="churnLegend"></div></div>
+        </article>
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><h2>Churn by geography</h2><p>Compare customer attrition across regions</p></div><span class="chart-tag">BY REGION</span></div>
+          <div class="chart-area"><canvas id="geoChart"></canvas></div>
+        </article>
+        <article class="panel chart-panel wide-panel">
+          <div class="panel-heading"><div><h2>Churn across age groups</h2><p>Explore how churn rate varies by customer age</p></div><span class="chart-tag">AGE ANALYSIS</span></div>
+          <div class="chart-area age-chart"><canvas id="ageChart"></canvas></div>
+        </article>
+      </section>
+
+      <section class="insight-grid">
+        <article class="panel insight-panel"><div class="insight-symbol">✦</div><div><div class="eyebrow">KEY OBSERVATION</div><h3 id="insightTitle">Loading insights…</h3><p id="insightText">Insights update automatically when filters change.</p></div></article>
+        <article class="panel insight-panel"><div class="insight-symbol blue-symbol">◎</div><div><div class="eyebrow">ENGAGEMENT SIGNAL</div><h3 id="activeInsightTitle">Active members</h3><p id="activeInsightText">—</p></div></article>
+      </section>
+
+      <section class="panel table-panel" id="customers">
+        <div class="panel-heading table-heading"><div><h2>Customer directory</h2><p>Browse customer records in the current filtered view</p></div><div class="table-tools"><input id="searchInput" type="search" placeholder="⌕  Search customer ID..." /><select id="pageSize"><option value="8">8 rows</option><option value="15">15 rows</option><option value="25">25 rows</option></select></div></div>
+        <div class="table-scroll"><table><thead><tr><th>CUSTOMER ID</th><th>REGION</th><th>AGE</th><th>CREDIT SCORE</th><th>PRODUCTS</th><th>ACTIVE MEMBER</th><th>ACCOUNT BALANCE</th><th>STATUS</th></tr></thead><tbody id="customerRows"><tr><td colspan="8">Loading customer data…</td></tr></tbody></table></div>
+        <div class="table-footer"><span id="tableCount">Showing 0 customers</span><div class="pagination"><button id="prevPage">←</button><span id="pageLabel">1 / 1</span><button id="nextPage">→</button></div></div>
+      </section>
+
+      <section class="panel risk-panel" id="risk-lab">
+        <div class="panel-heading"><div><div class="eyebrow">INTERACTIVE TOOL</div><h2>Customer risk explorer</h2><p>Experiment with customer attributes to see a transparent, illustrative risk score.</p></div><span class="chart-tag">EDUCATIONAL DEMO</span></div>
+        <div class="risk-content">
+          <div class="risk-fields">
+            <label>Age <output id="ageOutput">42</output><input id="riskAge" type="range" min="18" max="85" value="42"></label>
+            <label>Credit score <output id="creditOutput">650</output><input id="riskCredit" type="range" min="300" max="900" value="650"></label>
+            <label>Number of products<select id="riskProducts"><option value="1">1 product</option><option value="2" selected>2 products</option><option value="3">3 products</option><option value="4">4 products</option></select></label>
+            <label>Active member<select id="riskActive"><option value="1">Yes</option><option value="0">No</option></select></label>
+            <label>Geography<select id="riskGeo"><option>France</option><option>Germany</option><option>Spain</option></select></label>
+          </div>
+          <div class="risk-result"><div class="risk-gauge"><div class="gauge-track"><div class="gauge-fill" id="riskGauge"></div></div><div class="risk-score" id="riskScore">—<small>illustrative score</small></div></div><div><span class="risk-label" id="riskLabel">Adjust the inputs</span><h3 id="riskHeadline">Explore risk signals</h3><p id="riskExplanation">This is a simple rule-based demonstration, not the output of a trained machine-learning model.</p></div></div>
+        </div>
+        <div class="disclaimer">Note: This score is a transparent educational heuristic, not a calibrated probability or financial recommendation. Use the trained model pipeline for formal model predictions.</div>
+      </section>
+      <footer>RetainIQ · Customer Churn Analytics <span>Built with HTML, CSS & JavaScript · Dataset: Churn_Modelling.csv</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast">Export prepared</div>
+  <script src="js/app.js"></script>
+</body>
+</html>
