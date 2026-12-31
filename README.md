@@ -61,8 +61,8 @@ CHURN/
 ## Dataset Summary (`Churn_Modelling.csv`)
 - **Records:** 10,000 bank customers (`Exited` target)
 - **Baseline churn rate:** 20.4% (2,037 exited / 7,963 retained)
-- **Note:** This repo contains the interactive dashboard and rule-based risk explorer; no ML model weights or ROC/SHAP plots are stored here.
-
+- *Note:* This repo contains the interactive dashboard, rule-based risk explorer, and reproducible ML evaluation outputs (`results/metrics.json` and `results/scored_test_sample.json`).
+- *Artifacts:* [results/summary.json](results/summary.json), [results/metrics.json](results/metrics.json), [results/scored_test_sample.json](results/scored_test_sample.json)
 - **Summary artifact:** [`results/summary.json`](results/summary.json)
 
 ## ML Pipeline & Benchmarks
