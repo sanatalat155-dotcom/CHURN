@@ -1,1 +1,0 @@
-Open the project folder in VS Code, then right-click ../index.html and choose Open with Live Server.
