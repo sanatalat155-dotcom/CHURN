@@ -21,6 +21,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
 
 DROP_COLS = {"RowNumber", "CustomerId", "Surname", "Exited"}
 TARGET_COL = "Exited"
@@ -127,6 +128,34 @@ def run_training(
                     DecisionTreeClassifier(
                         max_depth=6,
                         min_samples_leaf=25,
+                        random_state=random_state,
+                    ),
+                ),
+            ]
+        ),
+        "random_forest": Pipeline(
+            [
+                ("prep", preprocessor),
+                (
+                    "clf",
+                    RandomForestClassifier(
+                        n_estimators=200,
+                        min_samples_leaf=5,
+                        class_weight="balanced",
+                        random_state=random_state,
+                        n_jobs=-1,
+                    ),
+                ),
+            ]
+        ),
+        "hist_gradient_boosting": Pipeline(
+            [
+                ("prep", preprocessor),
+                (
+                    "clf",
+                    HistGradientBoostingClassifier(
+                        max_iter=200,
+                        learning_rate=0.05,
                         random_state=random_state,
                     ),
                 ),
