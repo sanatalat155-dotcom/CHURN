@@ -1,4 +1,5 @@
 # RetainIQ — Interactive Customer Churn Dashboard
+**Live Dashboard:** [https://sanatalat155-dotcom.github.io/CHURN/](https://sanatalat155-dotcom.github.io/CHURN/)
 
 A responsive browser-based analytics dashboard inspired by modern business intelligence project sites. It uses your supplied `Churn_Modelling.csv` dataset (10,000 records).
 
@@ -14,15 +15,6 @@ A responsive browser-based analytics dashboard inspired by modern business intel
 
 ## Important dataset note
 The uploaded dataset is a bank customer churn dataset. It contains demographics and account fields and uses `Exited` as the target. It does not contain subscription billing events, product usage telemetry, support tickets, or NPS. This dashboard analyzes only the fields that are actually present. Surname and row number are omitted from the dashboard JSON; customer IDs are retained for record lookup.
-
-## Run in VS Code
-1. Extract the ZIP file.
-2. In VS Code, choose **File → Open Folder** and open this project folder (the folder containing `web/index.html`).
-3. Install the **Live Server** extension by Ritwick Dey (one time).
-4. Right-click `web/index.html` and choose **Open with Live Server**.
-5. The dashboard opens in your browser.
-
-Do not double-click `web/index.html` to open it as a `file://` page. The browser may block loading the JSON dataset. Use Live Server so `fetch("customers.json")` works.
 
 ## Online library
 The page loads Chart.js from jsDelivr CDN and fonts from Google Fonts. Internet access is needed for those external assets. The data itself is local.
@@ -71,6 +63,11 @@ CHURN/
   python -m src.train
   pytest -q
   ```
+## Business Impact & Key Insights
+- **Geography Driver:** Germany shows a **32.4%** churn rate (vs. **20.4%** overall baseline).
+- **Engagement Signal:** Inactive members churn at **26.9%** vs. **14.3%** for active members.
+- **Metric Choice:** Evaluated with **PR-AUC** and **Brier score** alongside **ROC-AUC** because the dataset is imbalanced and calibrated probabilities matter for retention outreach budgets.
+  
   - **Model evaluation (`decision_tree` selected over `logistic_regression`):**
   - **ROC-AUC:** `0.8452` vs `0.7772`
   - **PR-AUC:** `0.6663` vs `0.4664`
