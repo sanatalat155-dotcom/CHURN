@@ -27,7 +27,6 @@ The risk explorer is a transparent, illustrative rule-based score for interactio
 CHURN/
 ├── .github/workflows/ci.yml
 ├── .gitignore
-├── PROJECT-BRIEF.md
 ├── README.md
 ├── customers.json
 ├── requirements.txt
